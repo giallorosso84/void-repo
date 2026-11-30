@@ -1,7 +1,7 @@
 # Template file for 'tauonmb'
 pkgname=tauonmb
 version=14.0.0
-revision=1
+revision=2
 build_style=python3-pep517
 hostmakedepends="python3-build python3-installer python3-scikit-build-core cmake ninja pkg-config gettext"
 makedepends="SDL3-devel cairo-devel chromaprint-devel dbus-devel libflac-devel libgme-devel libjxl-devel mpg123-devel libopenmpt-devel opusfile-devel libsamplerate-devel libvorbis-devel wavpack-devel python3-devel gobject-introspection pango-devel pipewire-devel libayatana-appindicator-devel"
