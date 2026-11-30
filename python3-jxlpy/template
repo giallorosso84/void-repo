@@ -1,7 +1,7 @@
 # Template file for 'python3-jxlpy'
 pkgname=python3-jxlpy
 version=0.9.5
-revision=1
+revision=2
 build_style=python3-module
 hostmakedepends="python3-setuptools python3-wheel python3-Cython"
 makedepends="libjxl-devel python3-devel"
