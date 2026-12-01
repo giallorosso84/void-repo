@@ -1,0 +1,26 @@
+# Template file for 'python3-pymupdf'
+pkgname=python3-pymupdf
+version=2.1
+revision=2
+build_style=python3-pep517
+hostmakedepends="python3-build python3-installer python3-pipcl python3-packaging swig python3-libclang libclang18 clang18-devel pkg-config python3-devel"
+makedepends="mupdf-devel"
+depends="python3"
+short_desc="Python bindings for MuPDF"
+provides="py3:pymupdf-${version}_${revision}"
+maintainer="giallorosso84 <giallorosso84@voidlinux.com>"
+license="AGPL-3.0-or-later"
+homepage="https://github.com/pymupdf/PyMuPDF"
+distfiles="https://github.com/pymupdf/PyMuPDF/archive/refs/tags/${version}.tar.gz"
+checksum="ca28fbd999b4971c621e9e87351e8e372c7bd307dc0b7ef77c68b3fdc1b9f43c"
+
+pre_build() {
+	python3 -m venv --system-site-packages --without-pip "$wrksrc/.venv"
+	export VIRTUAL_ENV="$wrksrc/.venv"
+	export PATH="$VIRTUAL_ENV/bin:$PATH"
+	printf '%s\n' '#!/bin/sh' 'case "$*" in *"-b binary"*) exec ld "$@";; *) exec g++ "$@";; esac' > "$wrksrc/ld-wrapper"
+	chmod +x "$wrksrc/ld-wrapper"
+	export LD="$wrksrc/ld-wrapper"
+}
+
+make_build_args="--skip-dependency-check"
