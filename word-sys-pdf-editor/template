@@ -1,0 +1,24 @@
+# Template file for 'word-sys-pdf-editor'
+pkgname=word-sys-pdf-editor
+version=1.12.1
+revision=1
+build_style=python3-pep517
+hostmakedepends="python3-setuptools python3-wheel desktop-file-utils"
+depends="python3-pymupdf python3-numpy python3-Pillow python3-gobject
+ python3-cryptography python3-certifi python3-asn1crypto python3-oscrypto python3-barcode
+ python3-anyconvert python3-pyhanko python3-pyhanko-certvalidator
+ python3-pkcs11 gtk4 libadwaita hicolor-icon-theme"
+short_desc="Simple, fast & open-source PDF editor"
+maintainer="giallorosso84 <giallorosso84@voidlinux.com>"
+license="GPL-3.0-or-later"
+homepage="https://github.com/word-sys/word-sys-pdf-editor/"
+distfiles="https://github.com/word-sys/word-sys-pdf-editor/archive/refs/tags/v${version}.tar.gz"
+checksum="93c0db4e962d4a1e875ed823c16658df2709fa74af1dddd16f73c250b67e9204"
+# la cartella si chiama "test", non "tests", pytest di default non la trova
+do_check=no
+
+post_install() {
+    vlicense LICENSE
+    vinstall org.word_sys.pdfeditor.desktop 644 usr/share/applications io.github.word_sys.word-sys-pdf-editor.desktop
+    vinstall word_sys_pdf_editor/icons/hicolor/scalable/apps/io.github.word_sys.word-sys-pdf-editor.svg 644 usr/share/icons/hicolor/scalable/apps org.word_sys.pdfeditor.svg
+}
