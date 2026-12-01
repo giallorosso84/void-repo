@@ -1,0 +1,23 @@
+# Template file for 'python3-anyconvert'
+pkgname=python3-anyconvert
+version=0.1.15
+revision=1
+build_style=python3-pep517
+hostmakedepends="python3-flit_core python3-build python3-installer"
+depends="python3"
+short_desc="Python document conversion engine (PDF to DOCX, PPTX, ODT, etc.)"
+maintainer="giallorosso84 <giallorosso84@voidlinux.com>"
+license="GPL-3.0-or-later"
+homepage="https://github.com/word-sys/anyconvert"
+distfiles="https://github.com/word-sys/anyconvert/archive/refs/tags/v${version}.tar.gz"
+checksum="f4e614991f3db586a0f73cc3d0ecd7849049028bbadc0f69b252951942fe05f4"
+do_check=no
+make_build_args="--skip-dependency-check"
+
+post_patch() {
+    sed -i 's/flit_core >=3.8,<4/flit_core >=3.8/' pyproject.toml
+}
+
+post_install() {
+    vlicense LICENSE
+}
