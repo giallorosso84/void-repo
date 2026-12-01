@@ -1,0 +1,29 @@
+# Template file for 'python3-pyhanko-certvalidator'
+pkgname=python3-pyhanko-certvalidator
+version=0.38.2
+revision=1
+build_style=python3-pep517
+hostmakedepends="hatchling hatch-vcs python3-wheel"
+depends="python3-asn1crypto python3-oscrypto python3-cryptography
+ python3-uritools python3-aiohttp python3-certifi"
+short_desc="Validates X.509 certificates and paths (pyHanko fork)"
+maintainer="giallorosso84 <giallorosso84@voidlinux.com>"
+license="MIT"
+homepage="https://github.com/MatthiasValvekens/pyHanko"
+distfiles="https://github.com/MatthiasValvekens/pyHanko/archive/refs/tags/v${version}.tar.gz"
+checksum=8c294afcc132e0bb3cab3682fb925e98fe5ca9cf55df6910ae385822d01c3a2e
+do_check=no
+make_build_target="pkgs/pyhanko-certvalidator"
+make_build_target="pkgs/pyhanko-certvalidator"
+
+# monorepo: compila solo la sottocartella
+#wrksrc="pyHanko-${version}/pkgs/pyhanko-certvalidator"
+
+post_install() {
+    vlicense LICENSE
+}
+post_build() {
+    mkdir -p dist
+    cp pkgs/pyhanko-certvalidator/dist/*.whl dist/
+}
+template for word-sys-pdf-editor
