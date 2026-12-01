@@ -1,0 +1,22 @@
+# Template file for 'python3-python-pkcs11'
+pkgname=python3-pkcs11
+version=0.10.1
+revision=1
+build_style=python3-pep517
+hostmakedepends="python3-setuptools python3-setuptools_scm python3-wheel python3-Cython pkg-config"
+depends="python3-asn1crypto"
+short_desc="High level PKCS#11 (Cryptoki) wrapper for Python"
+maintainer="giallorosso84 <giallorosso84@voidlinux.com>"
+license="MIT"
+homepage="https://github.com/pyauth/python-pkcs11"
+  distfiles="https://github.com/pyauth/python-pkcs11/archive/refs/tags/v${version}.tar.gz"
+checksum=59f1d0ac9802e47a43c7ec89f7e4a77b557cc4c437b832d0a5d9b007b085c9c5
+do_check=no
+
+post_install() {
+    vlicense LICENSE
+}
+pre_build() {
+	export SETUPTOOLS_SCM_PRETEND_VERSION_FOR_PYTHON_PKCS11=${version}
+}
+makedepends="python3-devel"
