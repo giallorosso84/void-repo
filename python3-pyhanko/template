@@ -1,0 +1,27 @@
+# Template file for 'python3-pyhanko'
+pkgname=python3-pyhanko
+version=0.38.2
+revision=1
+build_style=python3-pep517
+hostmakedepends="python3-setuptools python3-setuptools_scm python3-wheel"
+depends="python3-asn1crypto python3-tzlocal python3-pyhanko-certvalidator
+ python3-aiohttp python3-cryptography python3-lxml
+ python3-fonttools python3-uharfbuzz python3-qrcode
+ python3-Pillow python3-barcode python3-pkcs11 python3-requests"
+short_desc="Tools for stamping and signing PDF files"
+maintainer="giallorosso84 <giallorosso84@voidlinux.com>"
+license="MIT"
+homepage="https://github.com/MatthiasValvekens/pyHanko"
+distfiles="https://pypi.org/packages/source/p/pyhanko/pyhanko-${version}.tar.gz"
+checksum="2c18ab33367ee8df2df81637a2a321951d769ed7194d9c5aa04a5b5041c33d82"
+do_check=no
+
+# monorepo: compila solo la sottocartella
+
+post_install() {
+    vlicense LICENSE
+    vlicense src/pyhanko/pdf_utils/LICENSE.PyPDF2
+}
+pre_build() {
+	export SETUPTOOLS_SCM_PRETEND_VERSION_FOR_PYHANKO=${version}
+}
