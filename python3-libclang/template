@@ -1,0 +1,30 @@
+# Template file for 'python3-libclang'
+pkgname=python3-libclang
+version=18.1.1
+revision=1
+build_style=python3-module
+hostmakedepends="python3-setuptools python3-wheel"
+depends="python3"
+short_desc="Python bindings for libclang"
+maintainer="giallorosso84 <giallorosso84@voidlinux.com>"
+license="Apache-2.0"
+homepage="https://pypi.org/project/libclang/"
+distfiles="https://pypi.org/packages/source/l/libclang/libclang-${version}.tar.gz"
+checksum="a1214966d08d73d971287fc3ead8dfaf82eb07fb197680d8b3859dbbbbf78250"
+
+do_build() {
+	:
+}
+
+do_install() {
+	vmkdir usr/lib/python3.14/site-packages/clang
+	vcopy python/clang/cindex.py usr/lib/python3.14/site-packages/clang/cindex.py
+	vcopy python/clang/enumerations.py usr/lib/python3.14/site-packages/clang/enumerations.py
+	vcopy python/clang/__init__.py usr/lib/python3.14/site-packages/clang/__init__.py
+	vmkdir usr/lib/python3.14/site-packages/clang/native
+	vcopy python/clang/native/__init__.py usr/lib/python3.14/site-packages/clang/native/__init__.py
+	vmkdir usr/lib/python3.14/site-packages/libclang-18.1.1.dist-info
+	echo "Metadata-Version: 2.1
+Name: libclang
+Version: 18.1.1" > ${DESTDIR}/usr/lib/python3.14/site-packages/libclang-18.1.1.dist-info/METADATA
+}
