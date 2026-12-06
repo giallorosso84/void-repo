@@ -1,0 +1,15 @@
+# Template file for 'labwc-themes'
+pkgname=labwc-themes
+version=0.1.0
+revision=1
+short_desc="Collection of themes for labwc"
+maintainer="giallorosso84 <giallorosso84@voidlinux.com>"
+license="GPL-2.0-or-later"
+homepage="https://github.com/labwc/labwc-themes"
+distfiles="${homepage}/archive/refs/tags/${version}.tar.gz"
+checksum="d0a4a71c0ac1e6ae35510224e69e78ab5c7673501346b2e50ffa9ad9627825de"
+
+do_install() {
+	vmkdir usr/share/themes
+	vcopy lab* usr/share/themes/
+}
