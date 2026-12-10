@@ -1,53 +1,58 @@
 # Template file for 'kopuz'
 pkgname=kopuz
-version=0.67.0
+version=1.2.0
 revision=1
 build_style=cargo
-hostmakedepends="pkg-config cargo-auditable cmake git nodejs pnpm"
-makedepends="alsa-lib-devel opus-devel gtk4-devel libadwaita-devel libwebkit2gtk41-devel libsoup3-devel sqlite-devel openssl-devel glib-devel gdk-pixbuf-devel libxkbcommon-devel gstreamer1-devel gst-plugins-base1-devel gst-plugins-bad1-devel dbus-devel libXtst-devel libXi-devel xdotool-devel"
+hostmakedepends="pkg-config cargo-auditable cmake git cargo curl tar gzip"
+makedepends="alsa-lib-devel opus-devel gtk4-devel libadwaita-devel
+ sqlite-devel openssl-devel glib-devel gdk-pixbuf-devel
+ libxkbcommon-devel gstreamer1-devel gst-plugins-base1-devel
+ gst-plugins-bad1-devel dbus-devel libXtst-devel libXi-devel
+ xdotool-devel wayland-devel freetype-devel libxcb-devel"
 short_desc="Your next music player"
 maintainer="giallorosso84 <giallorosso84@voidlinux.com>"
 license="EUPL-1.2"
 homepage="https://github.com/Kopuz-org/kopuz"
 distfiles="https://github.com/Kopuz-org/kopuz/archive/refs/tags/v${version}.tar.gz"
-checksum=2e7262dd5caa765ace1fbbbc5abc3ce96a2bc9c2cd1ba004743c04b7d7d9f207
-# calculate: ./xbps-src show-srcrev kopuz
+checksum=baa2a1066cf56af5fb694aafa69d416b91e1edb6bdf60483c6a3d4de417e0133
+
+post_patch() {
+	# fix buffer-size 512 -> 1024, percorso nuovo 1.2.0
+	sed -i "s/512u32.clamp/1024u32.clamp/" daemon/player/src/engine/sink.rs
+	# frontend ha version 0.0.0, allineala alla release
+	sed -i "s/^version = \"0.0.0\"/version = \"1.2.0\"/" apps/kopuz/Cargo.toml
+}
 
 do_build() {
-  # new frontend by 0.23+ require pnpm
-  if [ -f pnpm-lock.yaml ]; then
-    pnpm install --frozen-lockfile
-    pnpm build || true
-  fi
-  cargo auditable build --release --target ${RUST_TARGET}
+	# Void patcha rustc, lo std WASM ufficiale è incompatibile.
+	# Usiamo toolchain ufficiale via rustup per tutta la build.
+	export RUSTUP_HOME=/tmp/rustup
+	export CARGO_HOME=/tmp/rustup-cargo
+	export PATH="$CARGO_HOME/bin:$PATH"
+
+	if [ ! -x "$CARGO_HOME/bin/cargo" ]; then
+		curl -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain 1.99.0 --profile minimal
+	fi
+	rustup target add wasm32-wasip2
+	rustup target add x86_64-unknown-linux-gnu
+	rustc --version
+	cargo --version
+
+	cargo auditable build --release --target ${RUST_TARGET} -p kopuz-kopuzd -p kopuz-ctl
+	# frontend GPUI
+	cargo auditable build --release --target ${RUST_TARGET} --manifest-path apps/kopuz/Cargo.toml
 }
 
 do_install() {
-  vbin target/${RUST_TARGET}/release/kopuz
-  vbin target/${RUST_TARGET}/release/kopuzctl 2>/dev/null || true
-  vbin target/${RUST_TARGET}/release/kopuzd 2>/dev/null || true
+	vbin apps/kopuz/target/${RUST_TARGET}/release/kopuz
+	vbin target/${RUST_TARGET}/release/kopuzd
+	vbin target/${RUST_TARGET}/release/kopuzctl
 
-  # icon - path is changed by 0.60, call fallback
-  if [ -f crates/kopuz/assets/logo.svg ]; then
-    vinstall crates/kopuz/assets/logo.svg 644 usr/share/icons/hicolor/scalable/apps kopuz.svg
-  elif [ -f assets/logo.svg ]; then
-    vinstall assets/logo.svg 644 usr/share/icons/hicolor/scalable/apps kopuz.svg
-  fi
-  
-  vinstall crates/kopuz/assets/logo-512.png 644 usr/share/icons/hicolor/512x512/apps kopuz.png 2>/dev/null || \
-  vinstall assets/logo-512.png 644 usr/share/icons/hicolor/512x512/apps kopuz.png 2>/dev/null || true
-  vinstall crates/kopuz/assets/logo-512.png 644 usr/share/pixmaps kopuz.png 2>/dev/null || true
+	# icone - percorso nuovo 1.2.0
+	vinstall apps/kopuz/assets/logo.svg 644 usr/share/icons/hicolor/scalable/apps moe.kopuz.kopuz.svg
+	vinstall apps/kopuz/assets/logo.png 644 usr/share/icons/hicolor/512x512/apps moe.kopuz.kopuz.png
 
-  vmkdir usr/share/applications
-  cat > ${DESTDIR}/usr/share/applications/kopuz.desktop <<DESKTOP
-[Desktop Entry]
-Name=Kopuz
-Comment=Your next music player
-Exec=kopuz
-Icon=kopuz
-Terminal=false
-Type=Application
-Categories=Audio;Music;Player;
-StartupWMClass=kopuz
-DESKTOP
+	# desktop file ufficiale, non generato a mano
+	vinstall data/moe.kopuz.kopuz.desktop 644 usr/share/applications
+	vinstall data/moe.kopuz.kopuz.metainfo.xml 644 usr/share/metainfo
 }
