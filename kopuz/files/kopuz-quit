@@ -1,0 +1,5 @@
+#!/bin/bash
+kopuzctl stop 2>/dev/null
+pkill -f kopuz 2>/dev/null
+sleep 1
+pkill -9 -f kopuzd 2>/dev/null
