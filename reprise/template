@@ -1,6 +1,6 @@
 # Template file for 'reprise'
 pkgname=reprise
-version=0.1.389
+version=0.1.418
 revision=1
 build_style=meson
 build_helper="rust"
@@ -11,7 +11,7 @@ maintainer="giallorosso84 <giallorosso84@voidlinux.com>"
 license="GPL-3.0-or-later"
 homepage="https://github.com/marvinbaudach/reprise"
 distfiles="https://github.com/marvinbaudach/reprise/archive/refs/tags/v${version}.tar.gz"
-checksum=742519063f148db6ffb513be0908be23c4b24d00ca2c51fdd9c89348e5ee8534
+checksum=1dbbebdea2d5f313b9f6f5dc798a3eeb4bfcc957c9902b7fe2d346bac8e4aa26
 
 configure_args="-Dprofile=release"
 
