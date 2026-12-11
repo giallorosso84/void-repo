@@ -48,7 +48,7 @@ do_install() {
 	vbin target/${RUST_TARGET}/release/kopuzd
 	vbin target/${RUST_TARGET}/release/kopuzctl
 
-	# icone - percorso nuovo 1.2.0
+	# icons - new path 1.2.0
 	vinstall apps/kopuz/assets/logo.svg 644 usr/share/icons/hicolor/scalable/apps moe.kopuz.kopuz.svg
 	vinstall apps/kopuz/assets/logo.png 644 usr/share/icons/hicolor/512x512/apps moe.kopuz.kopuz.png
 
