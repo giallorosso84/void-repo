@@ -28,7 +28,7 @@ export CARGO_PROFILE=release
 do_install() {
   vbin target/x86_64-unknown-linux-gnu/release/hummingbird
 
-  # icon
+  # icons
   vmkdir usr/share/icons/hicolor/scalable/apps
   vcopy res/icon.svg usr/share/icons/hicolor/scalable/apps/org.mailliw.hummingbird.svg
 
