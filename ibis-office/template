@@ -1,0 +1,23 @@
+# Template file for 'moobius'
+pkgname=moobius
+version=2.1.0
+revision=1
+build_style=meson
+build_helper="python3"
+hostmakedepends="pkg-config meson gettext glib-devel python3 desktop-file-utils"
+makedepends="glib-devel gtk4-devel libadwaita-devel gstreamer1-devel
+ gst-plugins-base1-devel python3-gobject-devel"
+depends="python3 python3-gobject gtk4 libadwaita gstreamer1
+ gst-plugins-base1 gst-plugins-good1 gst-plugins-bad1
+ gst-plugins-ugly1 hicolor-icon-theme desktop-file-utils"
+short_desc="Offline native music player for GNOME, Nautilus-inspired"
+maintainer="giallorosso84 <giallorosso84@voidlinux.com>"
+license="GPL-3.0-or-later"
+homepage="https://github.com/moobian/moobius-native"
+distfiles="https://github.com/moobian/moobius-native/archive/refs/tags/v${version}.tar.gz"
+checksum="43cc5e961bdccf1dfff22bcca181d4dc223187240b40e3995f72818140d9e6da"
+
+post_patch() {
+	sed -i "s/version: '1.0.0'/version: '2.1.0'/" meson.build
+	sed -i "s/version: '>= 1.10'/version: '>= 1.9'/" meson.build
+}
