@@ -1,23 +1,49 @@
-# Template file for 'moobius'
-pkgname=moobius
-version=2.1.0
-revision=1
-build_style=meson
-build_helper="python3"
-hostmakedepends="pkg-config meson gettext glib-devel python3 desktop-file-utils"
-makedepends="glib-devel gtk4-devel libadwaita-devel gstreamer1-devel
- gst-plugins-base1-devel python3-gobject-devel"
-depends="python3 python3-gobject gtk4 libadwaita gstreamer1
- gst-plugins-base1 gst-plugins-good1 gst-plugins-bad1
- gst-plugins-ugly1 hicolor-icon-theme desktop-file-utils"
-short_desc="Offline native music player for GNOME, Nautilus-inspired"
+# Template file for 'ibis-office'
+pkgname=ibis-office
+version=0.8.11
+revision=2
+build_wrksrc="ibis-office-0.8.11"
+build_style=cargo
+cargo_build_args="--release -p ibis-office-app"
+distfiles="https://github.com/ibisjp/ibis-office/archive/refs/tags/v${version}.tar.gz
+ https://github.com/ibisjp/gpui-component/archive/b66ea24c1fceb5ab4a924b2f80c0e4713211466e.tar.gz
+ https://github.com/ibisjp/gpui-base/archive/408977ea953f18abe04db16c892865bbd7381602.tar.gz
+ https://github.com/ibisjp/gpui-pre/archive/3b11e2aa416fe09b081f3f82d581186c73bfadbb.tar.gz
+ https://github.com/ibisjp/gpui-pre-apple/archive/ec3052561d4c5f9cea3d0fa19a495f68b45e3200.tar.gz
+ https://github.com/ibisjp/gpui-pre-macos/archive/e2442c4f547a0a7cde1a3ee52fdaf516a8164e5c.tar.gz
+ https://github.com/ibisjp/gpui-pre-web/archive/7fc35e402f579bd1e6f5dfcf7e17c46a4d3c3f40.tar.gz
+ https://github.com/ibisjp/gpui-pre-windows/archive/1b8ee6e5229f96380b628453aaab19d30c5b88f1.tar.gz
+ https://github.com/ibisjp/gpui-pre-linux/archive/475c817c8f7ff4356f4c3d79f05f8b5d1f51ea47.tar.gz
+ https://github.com/ibisjp/gpui-pre-wgpu/archive/96b21d1ee059ad72237436c7a2933c25410d1e32.tar.gz"
+checksum="0bfa183b4e904f24dcfa2e4f1355cb5c9918dfa0433f2d6a19191328e060068e
+ a32c5c0b6d59be1dc4b31490a5df58a859239cc8afa246dfa118b5c6fd8a3c5f
+ 57d254d50e8c4e0c5f44b406c64f472fac63186fca92f61e3a58045e82405541
+ e0288b26176d6c9353bd2af0793188b2f01bb8e96e5ab4fcbc322b6712bb9688
+ 26d6b2c7645ead2f3e14fee6bb97b6869b9dd741bf7d025562513fd323b41522
+ 23877f957fa7bcc359dd47d36505c4ea1c8c000a844e624ccfb57a0aa9de0032
+ 790e801a64021bf69d79c7107e8b6c959267705059e89d2d8ac20cf784c05455
+ ac22f7234862190f8f66f93ecd7f714ff52bbbb6f1f8f5c68b86387730dec1dc
+ 12c4c6f14db78a5ca321dd7691cca6a1d8a1378708f915a8e0dd74c34fadfa36
+ 1d7577a213232fd7ae03f880e7bbab6d486b9ea749d134fe6dd2c48e00e69f4d"
+short_desc="Office suite in Rust + GPUI, compatibile con Word/Excel/PowerPoint"
 maintainer="giallorosso84 <giallorosso84@voidlinux.com>"
-license="GPL-3.0-or-later"
-homepage="https://github.com/moobian/moobius-native"
-distfiles="https://github.com/moobian/moobius-native/archive/refs/tags/v${version}.tar.gz"
-checksum="43cc5e961bdccf1dfff22bcca181d4dc223187240b40e3995f72818140d9e6da"
-
-post_patch() {
-	sed -i "s/version: '1.0.0'/version: '2.1.0'/" meson.build
-	sed -i "s/version: '>= 1.10'/version: '>= 1.9'/" meson.build
+license="AGPL-3.0-only"
+homepage="https://github.com/ibisjp/ibis-office"
+changelog="https://github.com/ibisjp/ibis-office/releases"
+hostmakedepends="pkg-config cmake clang"
+makedepends="libxkbcommon-devel wayland-devel libX11-devel libXcursor-devel libXrandr-devel libXi-devel fontconfig-devel freetype-devel Vulkan-Headers vulkan-loader-devel vulkan-loader openssl-devel alsa-lib-devel libxcb-devel wayland-protocols"
+post_extract() {
+ 	mkdir -p ${wrksrc}/ibis-office-0.8.11/forks
+	for f in gpui-pre-apple gpui-pre-macos gpui-pre-web gpui-pre-windows gpui-pre-linux gpui-pre-wgpu gpui-component gpui-base gpui-pre; do
+		rm -rf ${wrksrc}/ibis-office-0.8.11/forks/${f}
+		mv ${f}-* ${wrksrc}/ibis-office-0.8.11/forks/${f}
+	done
+}
+do_install() {
+	vbin target/${RUST_TARGET}/release/ibisOffice ibis-office
+	# desktop upstream ha Exec=ibisOffice, ma il binario installato e' ibis-office
+	sed -e 's/^Exec=ibisOffice/Exec=ibis-office/' -e 's/^Icon=ibisoffice/Icon=ibis-office/' -e 's/^StartupWMClass=ibisoffice/StartupWMClass=ibis-office/' crates/ibis-office-app/linux/ibisoffice.desktop > ibis-office.desktop
+	vinstall ibis-office.desktop 644 usr/share/applications ibis-office.desktop
+	vinstall crates/ibis-office-app/macos/AppIcon.png 644 usr/share/icons/hicolor/512x512/apps ibis-office.png
+	vlicense LICENSE
 }
