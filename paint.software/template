@@ -1,6 +1,6 @@
 # Template file for 'paint.software'
 pkgname=paint.software
-version=1.1.121
+version=1.1.124
 revision=1
 build_style=cmake
 hostmakedepends="cmake pkg-config qt6-tools"
@@ -11,4 +11,4 @@ maintainer="giallorosso84@voidlinux.com"
 license="MIT"
 homepage="https://github.com/Univers4craft/paint.software"
 distfiles="https://github.com/Univers4craft/paint.software/archive/refs/tags/v${version}.tar.gz"
-checksum=73c451b66fdb8b87bab112f7fc65f46bf8f2dede57b9927e5361d3cbbf9828c6
+checksum=53b594abeabce09408c674cd04898d60a06f9079417fe1adfe0c05da28802c8e
