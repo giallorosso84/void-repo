@@ -1,16 +1,16 @@
 # Template file for 'kaint'
 pkgname=kaint
-version=1.2.1
+version=1.3.0
 revision=1
 build_style=cmake
 configure_args="-DKAINT_UPDATE_CHECK=OFF -DKAINT_OPEND2D=OFF -DCMAKE_BUILD_TYPE=Release"
 hostmakedepends="cmake ninja pkg-config qt6-tools qt6-tools-devel"
-makedepends="breeze-icons ffmpeg-devel kf6-kimageformats libdatachannel-devel libgdiplus-devel mono-devel openssl-devel qt6-base-devel qt6-imageformats qt6-pdf-devel qt6-svg-devel qt6-wayland-devel zlib-devel"
-depends="breeze-icons desktop-file-utils hicolor-icon-theme"
+makedepends="breeze-icons ffmpeg-devel kf6-kimageformats kf6-kwindowsystem-devel libavif-devel libdatachannel-devel libgdiplus-devel libheif-devel libjxl-devel libwebp-devel mono-devel openssl-devel qt6-base-devel qt6-imageformats qt6-multimedia-devel qt6-pdf-devel qt6-svg-devel qt6-wayland-devel zlib-devel"
+depends="breeze-icons desktop-file-utils ffmpeg hicolor-icon-theme kf6-kimageformats libgdiplus mono qt6-imageformats qt6-svg qt6-wayland"
 short_desc="Paint.NET-like raster image editor, built with C++20 and Qt 6"
 maintainer="giallorosso84 <giallorosso84@voidlinux.com>"
 license="GPL-3.0-or-later"
 homepage="https://github.com/ssserch/Kaint"
-changelog="https://github.com/ssserch/Kaint/releases/tag/v1.2.1"
+changelog="https://github.com/ssserch/Kaint/releases/tag/v1.3.0"
 distfiles="https://github.com/ssserch/Kaint/archive/refs/tags/v${version}.tar.gz"
-checksum="ce5ef4e185b5a05e7cdecf62bd85aa9db0eadaa4ffd7318b93aca7409e586f80"
+checksum="952cb82b6eed2cd79a6f1ce26218aafed17661137ae36c3c686a70f1a90c8c0f"
