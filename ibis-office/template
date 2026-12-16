@@ -1,30 +1,30 @@
 # Template file for 'ibis-office'
 pkgname=ibis-office
-version=0.8.11
-revision=2
-build_wrksrc="ibis-office-0.8.11"
+version=0.8.12
+revision=1
+build_wrksrc="ibis-office-0.8.12"
 build_style=cargo
 cargo_build_args="--release -p ibis-office-app"
 distfiles="https://github.com/ibisjp/ibis-office/archive/refs/tags/v${version}.tar.gz
  https://github.com/ibisjp/gpui-component/archive/b66ea24c1fceb5ab4a924b2f80c0e4713211466e.tar.gz
  https://github.com/ibisjp/gpui-base/archive/408977ea953f18abe04db16c892865bbd7381602.tar.gz
- https://github.com/ibisjp/gpui-pre/archive/3b11e2aa416fe09b081f3f82d581186c73bfadbb.tar.gz
- https://github.com/ibisjp/gpui-pre-apple/archive/ec3052561d4c5f9cea3d0fa19a495f68b45e3200.tar.gz
- https://github.com/ibisjp/gpui-pre-macos/archive/e2442c4f547a0a7cde1a3ee52fdaf516a8164e5c.tar.gz
- https://github.com/ibisjp/gpui-pre-web/archive/7fc35e402f579bd1e6f5dfcf7e17c46a4d3c3f40.tar.gz
- https://github.com/ibisjp/gpui-pre-windows/archive/1b8ee6e5229f96380b628453aaab19d30c5b88f1.tar.gz
- https://github.com/ibisjp/gpui-pre-linux/archive/475c817c8f7ff4356f4c3d79f05f8b5d1f51ea47.tar.gz
- https://github.com/ibisjp/gpui-pre-wgpu/archive/96b21d1ee059ad72237436c7a2933c25410d1e32.tar.gz"
-checksum="0bfa183b4e904f24dcfa2e4f1355cb5c9918dfa0433f2d6a19191328e060068e
+ https://github.com/ibisjp/gpui-pre/archive/57937dff6419bb3b3e380f73f0b2e7061a585360.tar.gz
+ https://github.com/ibisjp/gpui-pre-apple/archive/27c27bbb96d68ae30d32572403325b6fc70a91c6.tar.gz
+ https://github.com/ibisjp/gpui-pre-macos/archive/29eca80da7218009ea6cb8807df450432780b3f1.tar.gz
+ https://github.com/ibisjp/gpui-pre-web/archive/fb8e1e363cdd5331e0a6539cdfe85a353231ba5e.tar.gz
+ https://github.com/ibisjp/gpui-pre-windows/archive/0b27914784a4455980b7ea7fa4851fa1faa3d6f8.tar.gz
+ https://github.com/ibisjp/gpui-pre-linux/archive/441a8a57017f3bab961de6fea028607228f91035.tar.gz
+ https://github.com/ibisjp/gpui-pre-wgpu/archive/e69b882c4e8077cc008b45ed339019d9e3a2fff6.tar.gz"
+checksum="8f816ca79c013ed0ae13da88f46af071193cac9995cc3916667e3c1ea96ff2fa
  a32c5c0b6d59be1dc4b31490a5df58a859239cc8afa246dfa118b5c6fd8a3c5f
  57d254d50e8c4e0c5f44b406c64f472fac63186fca92f61e3a58045e82405541
- e0288b26176d6c9353bd2af0793188b2f01bb8e96e5ab4fcbc322b6712bb9688
- 26d6b2c7645ead2f3e14fee6bb97b6869b9dd741bf7d025562513fd323b41522
- 23877f957fa7bcc359dd47d36505c4ea1c8c000a844e624ccfb57a0aa9de0032
- 790e801a64021bf69d79c7107e8b6c959267705059e89d2d8ac20cf784c05455
- ac22f7234862190f8f66f93ecd7f714ff52bbbb6f1f8f5c68b86387730dec1dc
- 12c4c6f14db78a5ca321dd7691cca6a1d8a1378708f915a8e0dd74c34fadfa36
- 1d7577a213232fd7ae03f880e7bbab6d486b9ea749d134fe6dd2c48e00e69f4d"
+ 4f41d52dcb18c2ed53f3761f9501f73d79fe2e2ad12594f8bafaa906d5ec058a
+ cfaed11535548f79891279d7462dc17bce09fbfc1d419f3131693f41922abeb4
+ 8a8ed401a9f181c80d11256e788d6084d566b9168fcb995bb12a97446cfbf994
+ 735d0e0af4db8e53aa6db989543476bf6a9a5bd180c0d1476780e51fa72bcffa
+ 49b37cfc48989c6ea575c8704a8e5f85b888aaae32fde8411faca80e6c16e5ca
+ 8e851f03dc00f2a00af9c657dbb22c864a49c6e83507dc061fc95c1a1cd3b11e
+ 5f58c94f149e150f2ec5738192e00f541fdbf80bee29abbc29242c2f76f4012c"
 short_desc="Office suite in Rust + GPUI, compatibile con Word/Excel/PowerPoint"
 maintainer="giallorosso84 <giallorosso84@voidlinux.com>"
 license="AGPL-3.0-only"
@@ -33,15 +33,14 @@ changelog="https://github.com/ibisjp/ibis-office/releases"
 hostmakedepends="pkg-config cmake clang"
 makedepends="libxkbcommon-devel wayland-devel libX11-devel libXcursor-devel libXrandr-devel libXi-devel fontconfig-devel freetype-devel Vulkan-Headers vulkan-loader-devel vulkan-loader openssl-devel alsa-lib-devel libxcb-devel wayland-protocols"
 post_extract() {
- 	mkdir -p ${wrksrc}/ibis-office-0.8.11/forks
+	mkdir -p ${wrksrc}/ibis-office-${version}/forks
 	for f in gpui-pre-apple gpui-pre-macos gpui-pre-web gpui-pre-windows gpui-pre-linux gpui-pre-wgpu gpui-component gpui-base gpui-pre; do
-		rm -rf ${wrksrc}/ibis-office-0.8.11/forks/${f}
-		mv ${f}-* ${wrksrc}/ibis-office-0.8.11/forks/${f}
+		rm -rf ${wrksrc}/ibis-office-${version}/forks/${f}
+		mv ${f}-* ${wrksrc}/ibis-office-${version}/forks/${f}
 	done
 }
 do_install() {
 	vbin target/${RUST_TARGET}/release/ibisOffice ibis-office
-	# desktop upstream ha Exec=ibisOffice, ma il binario installato e' ibis-office
 	sed -e 's/^Exec=ibisOffice/Exec=ibis-office/' -e 's/^Icon=ibisoffice/Icon=ibis-office/' -e 's/^StartupWMClass=ibisoffice/StartupWMClass=ibis-office/' crates/ibis-office-app/linux/ibisoffice.desktop > ibis-office.desktop
 	vinstall ibis-office.desktop 644 usr/share/applications ibis-office.desktop
 	vinstall crates/ibis-office-app/macos/AppIcon.png 644 usr/share/icons/hicolor/512x512/apps ibis-office.png
