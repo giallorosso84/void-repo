@@ -12,8 +12,8 @@ homepage="https://getartcraft.com/apps/wordcraft"
 distfiles="https://github.com/storytold/wordcraft/archive/refs/tags/v${version}.tar.gz
            https://github.com/storytold/craft-i18n/archive/02f5956811881daad9ea25c87501671b1e140a97.tar.gz"
 
-checksum="AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-          BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+checksum="6d7a035b9cee94366cb95ff28b22de73c1cd53304bbfa6a3d65da93f8d378ec8
+          5af421ef9e710711cbc82fd835d98943ece08ceb9b486a9d67068fd5e971c090"
 
 post_extract() {
   if [ -f "wordcraft-${version}/Cargo.toml" ]; then
