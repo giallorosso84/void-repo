@@ -1,0 +1,26 @@
+# Template file for 'albumcraft'
+pkgname=albumcraft
+version=1.4.0
+revision=1
+build_style=cargo
+make_build_args="--package albumcraft --no-default-features --features heif,avif"
+short_desc="Cross platform photo organizer and viewer"
+maintainer="giallorosso84 <giallorosso84@voidlinux.com>"
+license="MIT OR Apache-2.0"
+homepage="https://github.com/kbarni/AlbumCraft"
+changelog="https://github.com/kbarni/AlbumCraft/releases"
+distfiles="https://github.com/kbarni/AlbumCraft/archive/refs/tags/v${version}.tar.gz"
+checksum="b7dca2a90258fcabef5e7bfdf461b61b34061ec4134ef45bf354d92a4ce9c30f"
+
+hostmakedepends="pkg-config cmake clang"
+makedepends="wayland-devel libxkbcommon-devel libxcb-devel libX11-devel vulkan-loader-devel libglvnd-devel fontconfig-devel freetype-devel alsa-lib-devel sqlite-devel openssl-devel zlib-devel ffmpeg-devel"
+
+do_install() {
+  vbin target/${RUST_TARGET}/release/albumcraft
+}
+
+post_install() {
+  vinstall packaging/linux/io.github.kbarni.albumcraft.desktop 644 usr/share/applications
+  vinstall assets/app-icon/hicolor/512x512/apps/albumcraft.png 644 usr/share/icons/hicolor/512x512/apps io.github.kbarni.albumcraft.png
+  vinstall assets/app-icon/hicolor/256x256/apps/albumcraft.png 644 usr/share/icons/hicolor/256x256/apps io.github.kbarni.albumcraft.png
+}
