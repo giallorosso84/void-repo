@@ -1,6 +1,6 @@
 # Template file for 'patchy'
 pkgname=patchy
-version=1.55
+version=1.58
 revision=1
 build_style=cmake
 configure_args="-DCMAKE_BUILD_TYPE=Release -DPATCHY_BUILD_TESTS=OFF -DBUILD_TESTING=OFF"
@@ -12,4 +12,4 @@ maintainer="giallorosso84 <giallorosso84@voidlinux.com>"
 license="MIT"
 homepage="https://github.com/SethRobinson/Patchy"
 distfiles="https://github.com/SethRobinson/Patchy/archive/refs/tags/v${version}.tar.gz"
-checksum=bd990f5905dc7d7a3ca242560f726b347f37f6ff258196be3791859576947c51
+checksum=d81cc7e6e10a7f33835595bdadd3cc8fd42d5294ce1289a38f17d09eca5d00dd
