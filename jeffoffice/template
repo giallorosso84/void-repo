@@ -1,0 +1,54 @@
+# Template file for 'jeffoffice'
+pkgname=jeffoffice
+version=0.61.0
+revision=2
+build_wrksrc="jeffoffice-0.61.0"
+build_style=cmake
+configure_args="-DCMAKE_BUILD_TYPE=Release
+ -DJO_TRANSLATE=OFF
+ -DJO_SLIM_RELEASE=ON
+ -DJO_REQUIRE_TTS=OFF
+ -DJO_REQUIRE_I18N=OFF"
+pre_configure() {
+	configure_args+=" -DFETCHCONTENT_SOURCE_DIR_QPDF=${wrksrc}/qpdf-12.4.2"
+	configure_args+=" -DFETCHCONTENT_SOURCE_DIR_LIBJPEG_TURBO=${wrksrc}/libjpeg-turbo-3.2.1"
+	configure_args+=" -DFETCHCONTENT_SOURCE_DIR_HUNSPELL=${wrksrc}/hunspell-1.7.6"
+}
+distfiles="https://github.com/JeffOffice/jeffoffice/archive/refs/tags/v${version}.tar.gz
+ https://github.com/qpdf/qpdf/releases/download/v12.4.2/qpdf-12.4.2.tar.gz
+ https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.2.1/libjpeg-turbo-3.2.1.tar.gz
+ https://github.com/hunspell/hunspell/releases/download/v1.7.6/hunspell-1.7.6.tar.gz
+ https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/8138/pdfium-linux-x64.tgz"
+checksum="dfcd52f9e9e2fb7117203de23f1e5525a062211181d3d67405177903e006deb9
+ 8a58af5b6141319287c1883bec8bd1bd545b7567b7fc5e6ce5d25a1c85f36397
+ c27ad72a68da151177929aa969ae773a2da5ac2af9ce946079314fdac8cece7f
+ 9c650ace31d4d8cc1da925a9507c3de1d50f1a54857af2f72429f517d5d53467
+ d6b1e28950a0392590d79bbdbb7eb19686872b688f8a36f170acb19e41473113"
+short_desc="Office suite in Qt6: JeffPub, JeffDeck, JeffWrite, JeffCrunch"
+maintainer="giallorosso84 <giallorosso84@voidlinux.com>"
+license="GPL-3.0-only"
+homepage="https://github.com/JeffOffice/jeffoffice"
+hostmakedepends="pkg-config cmake ninja qt6-tools-devel"
+makedepends="qt6-base-devel qt6-base-private-devel qt6-svg-devel qt6-multimedia-devel qt6-multimedia-private-devel zlib-devel libjpeg-turbo-devel ffmpeg-devel"
+post_patch() {
+	# Void: qt6-speech ha il file cmake del plugin Flite ma manca il .so,
+	# e anche il find_package QUIET fallisce. Upstream supporta build senza TTS.
+	sed -i '/find_package(Qt6 6.6.*TextToSpeech)/d' CMakeLists.txt
+}
+post_install() {
+	# Desktop + icone da upstream (packaging/linux), con Exec corretto per Void:
+	# upstream usa il launcher minuscolo jeffpub, noi abbiamo il binario JeffPub.
+	for app in Pub Deck Write Crunch; do
+		lower=$(echo ${app} | tr 'A-Z' 'a-z')
+		vinstall packaging/linux/jeff${lower}.desktop 644 usr/share/applications jeff${lower}.desktop
+		sed -i "s/^Exec=jeff${lower} /Exec=Jeff${app} /" ${DESTDIR}/usr/share/applications/jeff${lower}.desktop
+	done
+	vinstall resources/app.png 644 usr/share/icons/hicolor/256x256/apps jeffpub.png
+	vinstall apps/deck/resources/app.png 644 usr/share/icons/hicolor/256x256/apps jeffdeck.png
+	vinstall apps/write/resources/app.png 644 usr/share/icons/hicolor/256x256/apps jeffwrite.png
+	vinstall apps/crunch/resources/app.png 644 usr/share/icons/hicolor/256x256/apps jeffcrunch.png
+	vinstall packaging/linux/jeffpub-mime.xml 644 usr/share/mime/packages jeffpub.xml
+	for app in Pub Deck Write Crunch; do
+		vinstall packaging/linux/com.jeffoffice.Jeff${app}.metainfo.xml 644 usr/share/metainfo
+	done
+}
