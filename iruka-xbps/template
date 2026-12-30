@@ -1,0 +1,21 @@
+# Template file for 'iruka-xbps'
+pkgname=iruka-xbps
+version=0.2.2
+revision=1
+wrksrc="${pkgname}-${version}_1"
+build_style=meson
+short_desc="Gui for xbps of voidlinux | like sinaptic ... But is VERY LITE | Void"
+maintainer="giallorosso84 <giallorosso84@voidlinux.com>"
+license="WTFPL, BSD-3-Clause"
+homepage="https://github.com/javiercplus/iruka-xbps"
+distfiles="https://github.com/javiercplus/iruka-xbps/archive/refs/tags/${version}.tar.gz"
+checksum="b9ec311c0fd4327402fed6c20a3939634a6987d96a70345a0d3b7884cc55a97e"
+# gettext is required by the meson i18n module to compile the .mo catalogs
+# (msgfmt/xgettext/msgmerge/msginit); without it the translations are missing.
+hostmakedepends="pkg-config gettext"
+makedepends="gtk+3-devel"
+depends="polkit"
+
+post_install() {
+	vlicense LICENSE
+}
