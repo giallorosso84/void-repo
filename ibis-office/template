@@ -1,30 +1,30 @@
 # Template file for 'ibis-office'
 pkgname=ibis-office
-version=0.8.12
+version=0.8.14
 revision=1
-build_wrksrc="ibis-office-0.8.12"
+build_wrksrc="ibis-office-${version}"
 build_style=cargo
 cargo_build_args="--release -p ibis-office-app"
 distfiles="https://github.com/ibisjp/ibis-office/archive/refs/tags/v${version}.tar.gz
- https://github.com/ibisjp/gpui-component/archive/b66ea24c1fceb5ab4a924b2f80c0e4713211466e.tar.gz
- https://github.com/ibisjp/gpui-base/archive/408977ea953f18abe04db16c892865bbd7381602.tar.gz
- https://github.com/ibisjp/gpui-pre/archive/57937dff6419bb3b3e380f73f0b2e7061a585360.tar.gz
- https://github.com/ibisjp/gpui-pre-apple/archive/27c27bbb96d68ae30d32572403325b6fc70a91c6.tar.gz
- https://github.com/ibisjp/gpui-pre-macos/archive/29eca80da7218009ea6cb8807df450432780b3f1.tar.gz
- https://github.com/ibisjp/gpui-pre-web/archive/fb8e1e363cdd5331e0a6539cdfe85a353231ba5e.tar.gz
- https://github.com/ibisjp/gpui-pre-windows/archive/0b27914784a4455980b7ea7fa4851fa1faa3d6f8.tar.gz
- https://github.com/ibisjp/gpui-pre-linux/archive/441a8a57017f3bab961de6fea028607228f91035.tar.gz
- https://github.com/ibisjp/gpui-pre-wgpu/archive/e69b882c4e8077cc008b45ed339019d9e3a2fff6.tar.gz"
-checksum="8f816ca79c013ed0ae13da88f46af071193cac9995cc3916667e3c1ea96ff2fa
- a32c5c0b6d59be1dc4b31490a5df58a859239cc8afa246dfa118b5c6fd8a3c5f
- 57d254d50e8c4e0c5f44b406c64f472fac63186fca92f61e3a58045e82405541
- 4f41d52dcb18c2ed53f3761f9501f73d79fe2e2ad12594f8bafaa906d5ec058a
- cfaed11535548f79891279d7462dc17bce09fbfc1d419f3131693f41922abeb4
- 8a8ed401a9f181c80d11256e788d6084d566b9168fcb995bb12a97446cfbf994
- 735d0e0af4db8e53aa6db989543476bf6a9a5bd180c0d1476780e51fa72bcffa
- 49b37cfc48989c6ea575c8704a8e5f85b888aaae32fde8411faca80e6c16e5ca
- 8e851f03dc00f2a00af9c657dbb22c864a49c6e83507dc061fc95c1a1cd3b11e
- 5f58c94f149e150f2ec5738192e00f541fdbf80bee29abbc29242c2f76f4012c"
+ https://github.com/ibisjp/gpui-component/archive/437f58894c25ebe30f73622bd099a0c3738794d5.tar.gz
+ https://github.com/ibisjp/gpui-base/archive/160efae8e7aa049512a55548a61992bc1295d655.tar.gz
+ https://github.com/ibisjp/gpui-pre/archive/1a49d32e01fde51cca76797741e3b3b02db508fc.tar.gz
+ https://github.com/ibisjp/gpui-pre-apple/archive/2906b416c882257b1db25d3cd7c386962dd31f54.tar.gz
+ https://github.com/ibisjp/gpui-pre-macos/archive/512c5c55c0ec6444b7e2a5beb3d96b06b9fce72a.tar.gz
+ https://github.com/ibisjp/gpui-pre-web/archive/07ddcc6833897f34acc83bc3909e932a88ee91a4.tar.gz
+ https://github.com/ibisjp/gpui-pre-windows/archive/097d2d924579c7bb6e177621b5e13466030d107d.tar.gz
+ https://github.com/ibisjp/gpui-pre-linux/archive/955ada1a30f054e50323400ef6381e38bca43618.tar.gz
+ https://github.com/ibisjp/gpui-pre-wgpu/archive/fc7d022832cc3afda34574e7878da13b86e12167.tar.gz"
+checksum="ba076ba0f1b10ad7034e91b0b23ede53d730735a99de6f20a8f2495d88c11b5c
+ ad140722d21d2184c435ac25bf120c2b28ab82e0720ed32cb3e0b774553a6fd1
+ bad5c1cca3be98310beb5bdd068b324c079982a7cad36252a73e9b24c013eb0b
+ e3ce047faed52e850031702036e3e1d50656b10d5227583c91e75ad546388600
+ c75418b908ce0545eb6b1fc38ff4b5d7c3e40b1f75dd1dc0b48ae685825a3c04
+ 3cd1cd00fd84f05ea5b85d89c49b02357e1e0b59c8c33aecc1efed2faf0c0a37
+ 2f1588b7125d7a1e08a2c40fb3c7723329985993c467eea1b0986a0a386c51c7
+ e3ea2a81d530166b9fcc023c14b587947a124b4b89f809714eba3278e7b0012a
+ 4a13744608fd1e9139eca32d173e7739c7e5b873638d961a524670956c96ff10
+ 62a9efd5255e14d2ad999f3e915df85d6cf280a8732f268b9877294e315e2860"
 short_desc="Office suite in Rust + GPUI, compatibile con Word/Excel/PowerPoint"
 maintainer="giallorosso84 <giallorosso84@voidlinux.com>"
 license="AGPL-3.0-only"
