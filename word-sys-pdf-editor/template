@@ -1,6 +1,6 @@
 # Template file for 'word-sys-pdf-editor'
 pkgname=word-sys-pdf-editor
-version=1.13.0
+version=1.14.0
 revision=1
 build_style=python3-pep517
 hostmakedepends="python3-setuptools python3-wheel desktop-file-utils"
@@ -13,7 +13,7 @@ maintainer="giallorosso84 <giallorosso84@voidlinux.com>"
 license="GPL-3.0-or-later"
 homepage="https://github.com/word-sys/word-sys-pdf-editor/"
 distfiles="https://github.com/word-sys/word-sys-pdf-editor/archive/refs/tags/v${version}.tar.gz"
-checksum="0ecabb9054a2c881b142d175ad3e67d2576dc652d85eb7d5ec3d98dd3f1a9248"
+checksum="0df55cfc098792f382780018ffe13def6cd9a21b3b33d266e0d3b9a52eea8eb3"
 # la cartella si chiama "test", non "tests", pytest di default non la trova
 do_check=no
 
