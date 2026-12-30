@@ -1,6 +1,6 @@
 # Template file for 'python3-anyconvert'
 pkgname=python3-anyconvert
-version=0.1.15
+version=0.1.17
 revision=1
 build_style=python3-pep517
 hostmakedepends="python3-flit_core python3-build python3-installer"
@@ -10,7 +10,7 @@ maintainer="giallorosso84 <giallorosso84@voidlinux.com>"
 license="GPL-3.0-or-later"
 homepage="https://github.com/word-sys/anyconvert"
 distfiles="https://github.com/word-sys/anyconvert/archive/refs/tags/v${version}.tar.gz"
-checksum="f4e614991f3db586a0f73cc3d0ecd7849049028bbadc0f69b252951942fe05f4"
+checksum="97b3a79ba4dc63ae9f2cf4725b99d1b5f3a9dd029abd881871114a6c1769c2c1"
 do_check=no
 make_build_args="--skip-dependency-check"
 
