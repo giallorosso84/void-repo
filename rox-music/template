@@ -1,6 +1,6 @@
 # Template file for 'rox'
 pkgname=rox-music
-version=1.36.5
+version=2.5.3
 revision=1
 build_style=cargo
 build_wrksrc="rox-${version}"
@@ -14,11 +14,15 @@ changelog="https://github.com/zealsprince/rox/releases"
 distfiles="https://github.com/zealsprince/rox/archive/refs/tags/v${version}.tar.gz
  https://static.crates.io/crates/gpui/gpui-0.2.2.crate
  https://static.crates.io/crates/gpui-component/gpui-component-0.5.1.crate
+ https://static.crates.io/crates/blade-graphics/blade-graphics-0.7.1.crate
+ https://static.crates.io/crates/souvlaki/souvlaki-0.8.3.crate
  https://github.com/projectM-visualizer/projectm/archive/88f23c76743a38c6d8456a8c354c62186270f661.tar.gz
  https://github.com/projectM-visualizer/projectm-eval/archive/22fb0cfd8f2dfbcd2b68f2443e7f44e19b32c09a.tar.gz"
-checksum="7029a591f0c95466124cd4df4820d08e7592dfc87f0a8cd14a74a81004f05dab
+checksum="37b7f78a7bb64294c99ee310e7096b063838122b2dc7888894d6491a2db4a44c
  979b45cfa6ec723b6f42330915a1b3769b930d02b2d505f9697f8ca602bee707
  d021d46b4088d3d93a57ccdf443da85695a77272108caca2f6fe5369f584966a
+ e71cfb73b98eb9f58ee84048aa1bdf4e7497fd20c141b57523499fa066b48fed
+ 5855c8f31521af07d896b852eaa9eca974ddd3211fc2ae292e58dda8eb129bc8
  4b6bf022dafbb8eba86bb150bd46e7fabc175ab2cc9279e521b30dd980f1ec70
  48002253353392393a1a5a4d2b0fc04497cfff774f3a9df084ef5078aa4f28ee"
 
@@ -32,7 +36,7 @@ export ACOUSTID_CLIENT_KEY="NM7UnN9N7Z"
 
 post_patch() {
   export LC_ALL=C
-  # Entra nella cartella vera del sorgente, dove sta patches/
+  # Enter the actual source directory, where patches/ lives
   [ -d "rox-${version}" ] && cd "rox-${version}"
 
   rm -rf vendor
@@ -51,6 +55,20 @@ post_patch() {
     echo "APPLY gpui-component: $p"
     patch -p1 -d vendor/gpui-component < "$p"
   done
+  # blade-graphics
+  mkdir -p vendor/blade-graphics
+  tar -xzf ${XBPS_SRCDISTDIR}/rox-music-${version}/blade-graphics-0.7.1.crate -C vendor/blade-graphics --strip-components=1
+  for p in patches/blade-graphics/*.patch; do
+    echo "APPLY blade-graphics: $p"
+    patch -p1 -d vendor/blade-graphics < "$p"
+  done
+  # souvlaki
+  mkdir -p vendor/souvlaki
+  tar -xzf ${XBPS_SRCDISTDIR}/rox-music-${version}/souvlaki-0.8.3.crate -C vendor/souvlaki --strip-components=1
+  for p in patches/souvlaki/*.patch; do
+    echo "APPLY souvlaki: $p"
+    patch -p1 -d vendor/souvlaki < "$p"
+  done
   # projectm
   mkdir -p vendor/projectm
   tar -xzf ${XBPS_SRCDISTDIR}/rox-music-${version}/88f23c76743a38c6d8456a8c354c62186270f661.tar.gz -C vendor/projectm --strip-components=1
@@ -62,7 +80,12 @@ post_patch() {
     patch -p1 -d vendor/projectm < "$p"
   done
 
-  # Verifica: se questo non stampa nulla, le patch NON sono applicate
+  # trim_suffix on slices is unstable before Rust 1.100, upstream's toolchain
+  sed -i 's#let text = item.value.trim_suffix(&\[0\]).len();#let text = item.value.iter().rposition(|b| *b != 0).map_or(0, |i| i + 1);#' \
+    crates/rox-library/src/ape.rs
+  grep -n "rposition" crates/rox-library/src/ape.rs
+
+  # Sanity check: if this prints nothing, the patches were NOT applied
   grep -r "UserShaderId" vendor/gpui/src/lib.rs vendor/gpui/src/*.rs 2>/dev/null | head -n 5
 }
 
