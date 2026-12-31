@@ -1,6 +1,6 @@
 # Template file for 'kopuz'
 pkgname=kopuz
-version=1.2.0
+version=1.5.0
 revision=1
 build_style=cargo
 hostmakedepends="pkg-config cargo-auditable cmake git cargo curl tar gzip"
@@ -14,24 +14,22 @@ maintainer="giallorosso84 <giallorosso84@voidlinux.com>"
 license="EUPL-1.2"
 homepage="https://github.com/Kopuz-org/kopuz"
 distfiles="https://github.com/Kopuz-org/kopuz/archive/refs/tags/v${version}.tar.gz"
-checksum=baa2a1066cf56af5fb694aafa69d416b91e1edb6bdf60483c6a3d4de417e0133
+checksum=b5a146148025775af6d1d7b20fb11eb6777c540308185046a9f1c67e3656d661
 
 post_patch() {
-	# fix buffer-size 512 -> 1024, percorso nuovo 1.2.0
-	sed -i "s/512u32.clamp/1024u32.clamp/" daemon/player/src/engine/sink.rs
-	# frontend ha version 0.0.0, allineala alla release
-	sed -i "s/^version = \"0.0.0\"/version = \"1.2.0\"/" apps/kopuz/Cargo.toml
+	# frontend version is 0.0.0, align it with the release
+	sed -i "s/^version = \"0.0.0\"/version = \"${version}\"/" apps/kopuz/Cargo.toml
 }
 
 do_build() {
-	# Void patcha rustc, lo std WASM ufficiale è incompatibile.
-	# Usiamo toolchain ufficiale via rustup per tutta la build.
+	# Void patches rustc, the official WASM std is incompatible.
+	# Use the official toolchain via rustup for the whole build.
 	export RUSTUP_HOME=/tmp/rustup
 	export CARGO_HOME=/tmp/rustup-cargo
 	export PATH="$CARGO_HOME/bin:$PATH"
 
 	if [ ! -x "$CARGO_HOME/bin/cargo" ]; then
-		curl -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain 1.99.0 --profile minimal
+		curl -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain 1.95.0 --profile minimal
 	fi
 	rustup target add wasm32-wasip2
 	rustup target add x86_64-unknown-linux-gnu
@@ -39,7 +37,7 @@ do_build() {
 	cargo --version
 
 	cargo auditable build --release --target ${RUST_TARGET} -p kopuz-kopuzd -p kopuz-ctl
-	# frontend GPUI
+	# GPUI frontend
 	cargo auditable build --release --target ${RUST_TARGET} --manifest-path apps/kopuz/Cargo.toml
 }
 
@@ -47,13 +45,15 @@ do_install() {
 	vbin apps/kopuz/target/${RUST_TARGET}/release/kopuz
 	vbin target/${RUST_TARGET}/release/kopuzd
 	vbin target/${RUST_TARGET}/release/kopuzctl
+
+	# helper to stop frontend and daemon, used from Noctalia
 	vbin ${FILESDIR}/kopuz-quit
 
-	# icons - new path 1.2.0
+	# icons
 	vinstall apps/kopuz/assets/logo.svg 644 usr/share/icons/hicolor/scalable/apps moe.kopuz.kopuz.svg
 	vinstall apps/kopuz/assets/logo.png 644 usr/share/icons/hicolor/512x512/apps moe.kopuz.kopuz.png
 
-	# desktop file ufficiale, non generato a mano
+	# upstream desktop file and metainfo
 	vinstall data/moe.kopuz.kopuz.desktop 644 usr/share/applications
 	vinstall data/moe.kopuz.kopuz.metainfo.xml 644 usr/share/metainfo
 }
